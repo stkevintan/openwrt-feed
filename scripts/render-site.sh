@@ -105,6 +105,7 @@ if command -v apk >/dev/null 2>&1; then
 	echo "Done! Install packages with:"
 	echo "  apk add luci-app-homepage luci-i18n-homepage-zh-cn"
 	echo "  apk add luci-app-ss-home luci-i18n-ss-home-zh-cn"
+	echo "  apk add luci-app-dothub-sync luci-i18n-dothub-sync-zh-cn"
 
 elif command -v opkg >/dev/null 2>&1; then
 	KEY_DST="/etc/opkg/keys/\${USIGN_FP}"
@@ -141,6 +142,7 @@ elif command -v opkg >/dev/null 2>&1; then
 	echo "Done! Install packages with:"
 	echo "  opkg install luci-app-homepage luci-i18n-homepage-zh-cn"
 	echo "  opkg install luci-app-ss-home luci-i18n-ss-home-zh-cn"
+	echo "  opkg install luci-app-dothub-sync luci-i18n-dothub-sync-zh-cn"
 else
 	echo "ERROR: neither apk nor opkg found. Run this script on an OpenWrt / ImmortalWrt router." >&2
 	exit 1

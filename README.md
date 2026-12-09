@@ -13,6 +13,7 @@
 | --- | --- | --- | --- | --- |
 | `luci-app-homepage` | `luci-i18n-homepage-zh-cn` | `0.1.3-r1` | [stkevintan/luci-app-homepage](https://github.com/stkevintan/luci-app-homepage) | 轻量纯静态 Homepage 风格书签与服务导航面板 |
 | `luci-app-ss-home` | `luci-i18n-ss-home-zh-cn` | `1.0.0-r1` | [stkevintan/luci-app-ss-home](https://github.com/stkevintan/luci-app-ss-home) | LuCI Shadowsocks-rust 回家服务端配置界面 |
+| `luci-app-dothub-sync` | `luci-i18n-dothub-sync-zh-cn` | `0.1.0-r1` | [stkevintan/luci-app-dothub-sync](https://github.com/stkevintan/luci-app-dothub-sync) | 轻量无常驻 DotHub Dotfiles 清单与直连 URL/订阅配置拉取客户端 |
 
 ## 一键接入（路由器终端执行）
 
