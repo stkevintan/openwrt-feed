@@ -108,7 +108,7 @@ HOST_BIN="/builder/staging_dir/host/bin"
 
 if [ "${PKG_FORMAT}" = "ipk" ]; then
 	echo "==> Generating & signing OpenWrt 24.10 opkg index"
-	PATH="${HOST_BIN}:${PATH}" /builder/scripts/ipkg-make-index.sh . > Packages.manifest
+	MKHASH="${HOST_BIN}/mkhash" PATH="${HOST_BIN}:${PATH}" /builder/scripts/ipkg-make-index.sh . > Packages.manifest
 	grep -vE '^(Maintainer|LicenseFiles|Source|SourceName|Require|SourceDateEpoch)' Packages.manifest > Packages
 
 	# OpenWrt SHA-512 block-boundary workaround (see openwrt/package/Makefile)
