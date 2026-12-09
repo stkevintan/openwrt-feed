@@ -1,0 +1,36 @@
+{
+  "feed": {
+    "name": "stkevintan",
+    "domain": "openwrt.divcat.net",
+    "base_url": "https://openwrt.divcat.net",
+    "repo": "stkevintan/openwrt-feed",
+    "usign_fingerprint": "3e534129aa674fc5",
+    "apk_key_file": "openwrt-divcat-net.pem"
+  },
+  "packages": [
+    {
+      "name": "luci-app-homepage",
+      "repo": "stkevintan/luci-app-homepage",
+      "tag": "v0.1.3",
+      "version": "0.1.3",
+      "release": "1",
+      "arch": "all",
+      "i18n": [
+        "luci-i18n-homepage-zh-cn"
+      ],
+      "summary": "Lightweight pure-static Homepage-style bookmark & service dashboard for OpenWrt"
+    },
+    {
+      "name": "luci-app-ss-home",
+      "repo": "stkevintan/luci-app-ss-home",
+      "tag": "v1.0.0",
+      "version": "1.0.0",
+      "release": "1",
+      "arch": "all",
+      "i18n": [
+        "luci-i18n-ss-home-zh-cn"
+      ],
+      "summary": "LuCI support for a Shadowsocks-rust server to reach home"
+    }
+  ]
+}

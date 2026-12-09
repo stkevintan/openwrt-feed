@@ -1,0 +1,130 @@
+name: Build & Deploy OpenWrt Feed
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 24.10-ipk
+            sdk_image: openwrt/sdk:x86-64-24.10.8
+            pkg_format: ipk
+            artifact: feed-24.10-all
+          - name: 25.12-apk
+            sdk_image: openwrt/sdk:x86-64-25.12.6
+            pkg_format: apk
+            artifact: feed-25.12-noarch
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and sign ${{ matrix.name }} feed
+        env:
+          SDK_IMAGE: ${{ matrix.sdk_image }}
+          PKG_FORMAT: ${{ matrix.pkg_format }}
+          SDK_NAME: ${{ matrix.name }}
+          OPKG_USIGN_SEC_KEY: ${{ secrets.OPKG_USIGN_SEC_KEY }}
+          APK_SIGN_PRIV_KEY: ${{ secrets.APK_SIGN_PRIV_KEY }}
+        run: |
+          set -euo pipefail
+          OUT_DIR="${RUNNER_TEMP}/out-${SDK_NAME}"
+          KEY_DIR="${RUNNER_TEMP}/keys-${SDK_NAME}"
+          mkdir -p "${OUT_DIR}" "${KEY_DIR}"
+          chmod 0777 "${OUT_DIR}"
+          chmod 0755 "${KEY_DIR}"
+
+          if [ "${PKG_FORMAT}" = "ipk" ]; then
+            if [ -z "${OPKG_USIGN_SEC_KEY}" ]; then
+              echo "ERROR: secret OPKG_USIGN_SEC_KEY is not set" >&2
+              exit 1
+            fi
+            printf '%s\n' "${OPKG_USIGN_SEC_KEY}" > "${KEY_DIR}/sign.key"
+          else
+            if [ -z "${APK_SIGN_PRIV_KEY}" ]; then
+              echo "ERROR: secret APK_SIGN_PRIV_KEY is not set" >&2
+              exit 1
+            fi
+            printf '%s\n' "${APK_SIGN_PRIV_KEY}" > "${KEY_DIR}/sign.key"
+          fi
+          chmod 0644 "${KEY_DIR}/sign.key"
+
+          PACKAGES="$(jq -r '[.packages[].name] | join(" ")' packages.json)"
+
+          docker run --rm \
+            -v "${GITHUB_WORKSPACE}:/src:ro" \
+            -v "${KEY_DIR}:/keys:ro" \
+            -v "${OUT_DIR}:/out" \
+            -e "PKG_FORMAT=${PKG_FORMAT}" \
+            -e "SIGN_KEY_FILE=/keys/sign.key" \
+            -e "PACKAGES=${PACKAGES}" \
+            "${SDK_IMAGE}" \
+            bash /src/scripts/sdk-build-feed.sh
+
+          ls -la "${OUT_DIR}"
+
+      - name: Clean temporary signing key
+        if: always()
+        run: rm -rf "${RUNNER_TEMP}/keys-${{ matrix.name }}"
+
+      - name: Upload ${{ matrix.artifact }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ runner.temp }}/out-${{ matrix.name }}/*
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download 24.10 (opkg) feed
+        uses: actions/download-artifact@v4
+        with:
+          name: feed-24.10-all
+          path: dist/24.10/all
+
+      - name: Download 25.12 (apk) feed
+        uses: actions/download-artifact@v4
+        with:
+          name: feed-25.12-noarch
+          path: dist/25.12/noarch
+
+      - name: Render static Pages site
+        run: bash scripts/render-site.sh dist _site
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

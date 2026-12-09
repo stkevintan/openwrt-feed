@@ -1,0 +1,512 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%s columns"
+msgstr ""
+
+msgid "-- Select --"
+msgstr ""
+
+msgid "0-100, lower values darken the overlay for better text contrast (default 65)."
+msgstr ""
+
+msgid "0-200, default 85."
+msgstr ""
+
+msgid "0-24, 0 disables blur."
+msgstr ""
+
+msgid "10-150, default 65."
+msgstr ""
+
+msgid "A file with this name already exists"
+msgstr ""
+
+msgid "A file with this name already exists and will be overwritten."
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Allow the dashboard page to fetch shorthand icons (such as \"openwrt\" or \"sh-fnos\") from cdn.jsdelivr.net. When disabled (default), shorthands render as local colored monograms with zero external requests; uploaded /icons/* files, Emoji, and explicit URLs always work."
+msgstr ""
+
+msgid "Alphanumeric characters, hyphens, and underscores only (e.g. \"home\" serves at http://<router-ip>/home/)."
+msgstr ""
+
+msgid "Also update /icons/%s references in config.yaml"
+msgstr ""
+
+msgid "Any direct https:// image URL or random wallpaper endpoint."
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Auto-Refresh Daily"
+msgstr ""
+
+msgid "Automatic Bing Daily Wallpaper (cached in RAM)"
+msgstr ""
+
+msgid "Automatically refreshes /tmp/homepage/bing/bing.jpg daily at 06:15 via cron (stored in RAM, zero flash wear)."
+msgstr ""
+
+msgid "Backdrop Color"
+msgstr ""
+
+msgid "Background"
+msgstr ""
+
+msgid "Background Blur (px)"
+msgstr ""
+
+msgid "Background Brightness (%)"
+msgstr ""
+
+msgid "Background Saturation (%)"
+msgstr ""
+
+msgid "Background Source"
+msgstr ""
+
+msgid "Background Visibility (%)"
+msgstr ""
+
+msgid "Bing Background Active"
+msgstr ""
+
+msgid "Bing Daily Wallpaper Cache (/tmp RAM)"
+msgstr ""
+
+msgid "Bing Market"
+msgstr ""
+
+msgid "Bing Resolution"
+msgstr ""
+
+msgid "Bing daily wallpaper updated."
+msgstr ""
+
+msgid "Browser tab icon for the dashboard. Uses the built-in offline SVG icon by default."
+msgstr ""
+
+msgid "Built-in Default"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Configuration"
+msgstr ""
+
+msgid "Copied: %s"
+msgstr ""
+
+msgid "Copy Path"
+msgstr ""
+
+msgid "Current Favicon"
+msgstr ""
+
+msgid "Current Wallpaper"
+msgstr ""
+
+msgid "Custom Icons"
+msgstr ""
+
+msgid "Custom Search URL"
+msgstr ""
+
+msgid "Custom URL"
+msgstr ""
+
+msgid "Dark"
+msgstr ""
+
+msgid "Date: %s · Market: %s · Resolution: %s"
+msgstr ""
+
+msgid "Dedicated Port"
+msgstr ""
+
+msgid "Dedicated Port (standalone uHTTPd)"
+msgstr ""
+
+msgid "Default Row Columns"
+msgstr ""
+
+msgid "Default Theme"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Delete failed"
+msgstr ""
+
+msgid "Delete failed: %s"
+msgstr ""
+
+msgid "Delete icon \"%s\"?"
+msgstr ""
+
+msgid "Delete wallpaper \"%s\"?"
+msgstr ""
+
+msgid "Direct https://, http://, /path, or data:image/ URL for the browser tab icon."
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Enable Homepage"
+msgstr ""
+
+msgid "External Favicon URL"
+msgstr ""
+
+msgid "External Icon URL"
+msgstr ""
+
+msgid "External Image URL"
+msgstr ""
+
+msgid "Failed to fetch Bing wallpaper: %s"
+msgstr ""
+
+msgid "Failed to set favicon: %s"
+msgstr ""
+
+msgid "Failed to set wallpaper: %s"
+msgstr ""
+
+msgid "Failed to switch background: %s"
+msgstr ""
+
+msgid "Favicon"
+msgstr ""
+
+msgid "Favicon Source"
+msgstr ""
+
+msgid "Favicon uploaded. Reloading list..."
+msgstr ""
+
+msgid "Fetch Bing Wallpaper Now"
+msgstr ""
+
+msgid "Fetch failed"
+msgstr ""
+
+msgid "File extension must remain .%s"
+msgstr ""
+
+msgid "File name"
+msgstr ""
+
+msgid "File name cannot be empty"
+msgstr ""
+
+msgid "File name must not contain path separators"
+msgstr ""
+
+msgid "File name must not exceed 96 characters"
+msgstr ""
+
+msgid "File size must not exceed 5 MB"
+msgstr ""
+
+msgid "Follow Browser"
+msgstr ""
+
+msgid "Format hint:"
+msgstr ""
+
+msgid "Homepage"
+msgstr ""
+
+msgid "Homepage-compatible schema (layout / services / bookmarks). Icons support uploaded icons (e.g. /icons/custom.svg), direct URLs, Emoji, or optional CDN shorthands (e.g. openwrt, sh-fnos) when enabled in Settings."
+msgstr ""
+
+msgid "Hosting"
+msgstr ""
+
+msgid "Hosting Mode"
+msgstr ""
+
+msgid "Image must be 5 MB or smaller (under 500 KB is recommended to save router flash)."
+msgstr ""
+
+msgid "Import failed"
+msgstr ""
+
+msgid "Invalid file name"
+msgstr ""
+
+msgid "Light"
+msgstr ""
+
+msgid "Lightweight pure-static Homepage-style dashboard supporting subpath or dedicated port hosting, YAML editing (built-in textarea with optional external Monaco CDN), and offline solid-color, local upload, external URL, or optional Bing daily wallpapers."
+msgstr ""
+
+msgid "Listen Port"
+msgstr ""
+
+msgid "Load Sample"
+msgstr ""
+
+msgid "Loading Monaco..."
+msgstr ""
+
+msgid "Local Wallpapers"
+msgstr ""
+
+msgid "Mode:"
+msgstr ""
+
+msgid "Monaco Editor CDN"
+msgstr ""
+
+msgid "No Bing wallpaper cached in RAM yet. Click \"Refresh Bing Now\" to fetch."
+msgstr ""
+
+msgid "No custom icons yet. Upload icons and reference them in YAML as \"icon: /icons/<filename>\"."
+msgstr ""
+
+msgid "No local wallpapers yet. Uploaded files are stored in /etc/homepage/assets/bg/."
+msgstr ""
+
+msgid "Not cached yet. Click the button below to fetch today's Bing wallpaper."
+msgstr ""
+
+msgid "Only letters, digits, \"-\" and \"_\" are allowed"
+msgstr ""
+
+msgid "Open Dashboard"
+msgstr ""
+
+msgid "Open Links in New Tab"
+msgstr ""
+
+msgid "Optional external base URL to load Monaco Editor on the YAML Config page (disabled by default for offline use and to avoid loading third-party scripts in the LuCI admin context). Leave empty to use the built-in plain textarea."
+msgstr ""
+
+msgid "Page Title"
+msgstr ""
+
+msgid "Plain Text Mode"
+msgstr ""
+
+msgid "Plain Text Mode (Monaco unavailable)"
+msgstr ""
+
+msgid "Quick Upload"
+msgstr ""
+
+msgid "Quick Upload Favicon"
+msgstr ""
+
+msgid "Refresh Bing Now"
+msgstr ""
+
+msgid "Reload"
+msgstr ""
+
+msgid "Reloaded configuration from router."
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Rename Icon"
+msgstr ""
+
+msgid "Rename Wallpaper"
+msgstr ""
+
+msgid "Rename failed"
+msgstr ""
+
+msgid "Rename failed: %s"
+msgstr ""
+
+msgid "Renamed to %s"
+msgstr ""
+
+msgid "Renamed to %s (updated %d YAML reference(s))"
+msgstr ""
+
+msgid "Renamed to %s, but failed to update config.yaml"
+msgstr ""
+
+msgid "Replace editor content with the sample template? (Disk file is not modified until you save.)"
+msgstr ""
+
+msgid "Reserved path is not allowed: %s"
+msgstr ""
+
+msgid "Resolve Icon Shorthands via CDN"
+msgstr ""
+
+msgid "Running"
+msgstr ""
+
+msgid "Save Config (Ctrl+S)"
+msgstr ""
+
+msgid "Save failed: %s"
+msgstr ""
+
+msgid "Saved (%d bytes). Reload the dashboard page to view changes."
+msgstr ""
+
+msgid "Search Engine"
+msgstr ""
+
+msgid "Select an uploaded icon from /etc/homepage/assets/icons/ or upload one below."
+msgstr ""
+
+msgid "Set as Favicon"
+msgstr ""
+
+msgid "Set as Wallpaper"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Show Search Bar"
+msgstr ""
+
+msgid "Solid Color"
+msgstr ""
+
+msgid "Stored at /etc/homepage/config.yaml and parsed client-side by the static dashboard."
+msgstr ""
+
+msgid "Subpath"
+msgstr ""
+
+msgid "Subpath (reuse main uHTTPd)"
+msgstr ""
+
+msgid "Subpath cannot be empty"
+msgstr ""
+
+msgid "Subpath mode reuses the primary uHTTPd server with zero extra background processes; Dedicated Port mode spawns a lightweight procd-managed uHTTPd instance."
+msgstr ""
+
+msgid "TCP port for the dedicated uHTTPd instance (1024-65535). Avoid conflicts with LuCI or other services."
+msgstr ""
+
+msgid "Target file: %s"
+msgstr ""
+
+msgid "Today's Bing Wallpaper"
+msgstr ""
+
+msgid "Today's wallpaper cached"
+msgstr ""
+
+msgid "Type to filter services and bookmarks live, or press Enter to search the web. Press \"/\" to focus and \"Esc\" to clear."
+msgstr ""
+
+msgid "URL must start with https://, http://, /, or data:image/"
+msgstr ""
+
+msgid "URL:"
+msgstr ""
+
+msgid "Unknown error"
+msgstr ""
+
+msgid "Unsupported file format (%s)"
+msgstr ""
+
+msgid "Upload"
+msgstr ""
+
+msgid "Upload & Activate Wallpaper"
+msgstr ""
+
+msgid "Upload Icon"
+msgstr ""
+
+msgid "Upload Icon (SVG/PNG/ICO)"
+msgstr ""
+
+msgid "Upload Image"
+msgstr ""
+
+msgid "Upload Wallpaper"
+msgstr ""
+
+msgid "Upload below or manage all wallpapers and icons on the \"Wallpapers & Icons\" tab."
+msgstr ""
+
+msgid "Upload failed (HTTP %d)"
+msgstr ""
+
+msgid "Upload failed: %s"
+msgstr ""
+
+msgid "Uploaded Custom Icon"
+msgstr ""
+
+msgid "Uploaded Favicon"
+msgstr ""
+
+msgid "Uploaded Local Wallpaper"
+msgstr ""
+
+msgid "Uploaded Wallpaper"
+msgstr ""
+
+msgid "Uploaded and activated: %s"
+msgstr ""
+
+msgid "Uploaded and set as favicon: %s"
+msgstr ""
+
+msgid "Uploaded wallpapers and icons are stored in /etc/homepage/assets/ (keep images under 500 KB to conserve router flash). Bing wallpapers are cached in /tmp RAM."
+msgstr ""
+
+msgid "Uploaded: %s (%s)"
+msgstr ""
+
+msgid "Uploading..."
+msgstr ""
+
+msgid "Use %s as the query placeholder, e.g. https://kagi.com/search?q=%s"
+msgstr ""
+
+msgid "Use Bing Background"
+msgstr ""
+
+msgid "Use only letters, numbers, dots, hyphens, and underscores"
+msgstr ""
+
+msgid "Used when a group sets \"style: row\" in YAML without specifying \"columns\"."
+msgstr ""
+
+msgid "Valid YAML (%d services, %d bookmarks)"
+msgstr ""
+
+msgid "Wallpaper uploaded. Reloading list..."
+msgstr ""
+
+msgid "Wallpapers & Icons"
+msgstr ""
+
+msgid "YAML Config"
+msgstr ""
+
+msgid "YAML Configuration"
+msgstr ""
+
+msgid "YAML reference: %s"
+msgstr ""
+
+msgid "YAML syntax error detected:\n%s\n\nSave anyway?"
+msgstr ""

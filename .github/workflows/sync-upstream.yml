@@ -1,0 +1,67 @@
+name: Sync Upstream Packages
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Force re-sync even if tags match
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync upstream package releases
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          args=()
+          if [ "${{ inputs.force }}" = "true" ]; then
+            args+=(--force)
+          fi
+          bash scripts/sync-packages.sh "${args[@]}"
+
+      - name: Create or update PR
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHANGES_MD: ${{ steps.sync.outputs.changes_md }}
+        run: |
+          set -euo pipefail
+          BRANCH="chore/sync-upstream-packages"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "${BRANCH}"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No actual file diff after sync."
+            exit 0
+          fi
+
+          git commit -m "chore: sync upstream OpenWrt packages"
+          git push --force-with-lease -u origin "${BRANCH}"
+
+          BODY="$(printf 'Automated upstream package sync:\n\n%s\nMerging this PR triggers `Build & Deploy OpenWrt Feed` to rebuild, re-sign, and publish to https://openwrt.divcat.net/.' "${CHANGES_MD}")"
+
+          EXISTING_PR="$(gh pr list --head "${BRANCH}" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "${EXISTING_PR}" ]; then
+            gh pr edit "${EXISTING_PR}" --body "${BODY}"
+          else
+            gh pr create \
+              --base main \
+              --head "${BRANCH}" \
+              --title "chore: sync upstream OpenWrt packages" \
+              --body "${BODY}"
+          fi

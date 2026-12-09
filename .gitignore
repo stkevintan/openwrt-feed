@@ -1,0 +1,8 @@
+_site/
+dist/
+out/
+*.sec
+*-private.pem
+private-key.pem
+key-build
+.DS_Store
