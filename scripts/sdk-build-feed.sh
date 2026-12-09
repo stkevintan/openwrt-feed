@@ -21,8 +21,6 @@ if [ ! -x ./scripts/feeds ]; then
 	fi
 fi
 
-export PATH="/builder/staging_dir/host/bin:${PATH}"
-
 # Discover packages either from PACKAGES env var or from /src/*/Makefile
 if [ -n "${PACKAGES:-}" ]; then
 	read -r -a PKG_LIST <<< "${PACKAGES}"
@@ -106,10 +104,11 @@ for epkg in "${EXPECTED_PKGS[@]}"; do
 done
 
 cd /out
+HOST_BIN="/builder/staging_dir/host/bin"
 
 if [ "${PKG_FORMAT}" = "ipk" ]; then
 	echo "==> Generating & signing OpenWrt 24.10 opkg index"
-	/builder/scripts/ipkg-make-index.sh . > Packages.manifest
+	PATH="${HOST_BIN}:${PATH}" /builder/scripts/ipkg-make-index.sh . > Packages.manifest
 	grep -vE '^(Maintainer|LicenseFiles|Source|SourceName|Require|SourceDateEpoch)' Packages.manifest > Packages
 
 	# OpenWrt SHA-512 block-boundary workaround (see openwrt/package/Makefile)
@@ -120,13 +119,13 @@ if [ "${PKG_FORMAT}" = "ipk" ]; then
 	esac
 
 	gzip -9nc Packages > Packages.gz
-	usign -S -m Packages -s "${SIGN_KEY_FILE}" -x Packages.sig
+	"${HOST_BIN}/usign" -S -m Packages -s "${SIGN_KEY_FILE}" -x Packages.sig
 
 	echo "==> Verifying opkg usign signature against public key ${USIGN_FP}"
 	VERIFY_DIR="$(mktemp -d)"
 	trap 'rm -rf "${VERIFY_DIR}"' EXIT
 	cp "/src/keys/${USIGN_FP}" "${VERIFY_DIR}/${USIGN_FP}"
-	usign -V -m Packages -P "${VERIFY_DIR}"
+	"${HOST_BIN}/usign" -V -m Packages -P "${VERIFY_DIR}"
 	gzip -dc Packages.gz | cmp -s - Packages
 
 	echo "==> Verifying indexed package entries"
@@ -140,7 +139,7 @@ if [ "${PKG_FORMAT}" = "ipk" ]; then
 
 elif [ "${PKG_FORMAT}" = "apk" ]; then
 	echo "==> Generating & signing OpenWrt 25.12+ apk index (packages.adb)"
-	apk mkndx \
+	"${HOST_BIN}/apk" mkndx \
 		--root /builder \
 		--keys-dir /src/keys \
 		--allow-untrusted \
@@ -153,10 +152,10 @@ elif [ "${PKG_FORMAT}" = "apk" ]; then
 	VERIFY_ROOT="$(mktemp -d)"
 	trap 'rm -rf "${VERIFY_DIR}" "${VERIFY_ROOT}"' EXIT
 	cp "/src/keys/${APK_KEY_FILE}" "${VERIFY_DIR}/${APK_KEY_FILE}"
-	apk verify --root "${VERIFY_ROOT}" --keys-dir "${VERIFY_DIR}" packages.adb
+	"${HOST_BIN}/apk" verify --root "${VERIFY_ROOT}" --keys-dir "${VERIFY_DIR}" packages.adb
 
 	echo "==> Verifying indexed package entries in packages.adb"
-	ADB_DUMP="$(apk adbdump packages.adb)"
+	ADB_DUMP="$("${HOST_BIN}/apk" adbdump packages.adb)"
 	for epkg in "${EXPECTED_PKGS[@]}"; do
 		if ! printf '%s\n' "${ADB_DUMP}" | grep -Fq "name: ${epkg}"; then
 			echo "ERROR: Package '${epkg}' missing from packages.adb" >&2
