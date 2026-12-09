@@ -35,8 +35,8 @@
     {
       "name": "luci-app-dothub-sync",
       "repo": "stkevintan/luci-app-dothub-sync",
-      "tag": "v0.1.0",
-      "version": "0.1.0",
+      "tag": "v0.1.1",
+      "version": "0.1.1",
       "release": "1",
       "arch": "all",
       "i18n": [
